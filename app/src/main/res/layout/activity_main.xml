@@ -63,7 +63,7 @@
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_bottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerBar">
 
         <WebView
@@ -95,7 +95,7 @@
         android:orientation="vertical"
         android:padding="28dp"
         android:visibility="gone"
-        app:layout_bottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerBar">
 
         <FrameLayout
@@ -130,7 +130,7 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
-        <!-- Refresh Button requested by User -->
+        <!-- Refresh Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRefresh"
             android:layout_width="match_parent"
