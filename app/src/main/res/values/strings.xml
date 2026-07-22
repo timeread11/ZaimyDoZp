@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Займы до зарплаты</string>
+    <string name="no_internet_title">Отсутствует подключение</string>
+    <string name="no_internet_message">Для загрузки актуальных предложений по займам необходимо подключение к сети Интернет. Пожалуйста, проверьте соединение и повторите попытку.</string>
+    <string name="btn_refresh">Обновить страницу</string>
+    <string name="connecting">Проверка соединения...</string>
+    <string name="app_tagline">Срочные микрозаймы на карту за 5 минут</string>
+</resources>
