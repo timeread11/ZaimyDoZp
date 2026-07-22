@@ -30,6 +30,7 @@ jobs:
             echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
           else
             echo "No KEYSTORE_BASE64 secret — generating a new keystore..."
+            rm -f app/release.keystore
             keytool -genkeypair -v \
               -keystore app/release.keystore \
               -alias zaimydozp \
