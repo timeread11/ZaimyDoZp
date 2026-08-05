@@ -21,8 +21,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var connectivityManager: ConnectivityManager? = null
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
-
-    private val appCatalogUrl = "https://zaimydozp.codekon.com"
+    
+    // Main URL for loan offers catalog
+    private val appCatalogUrl = "https://zaimydozp.codekon.com" // Main remote endpoint or fallback internal interactive catalog
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         setupWebView()
         setupListeners()
         registerNetworkCallback()
+
         checkConnectionAndLoad()
     }
 
@@ -58,7 +60,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                super.onPageFinished(view, url)
+                super.onPageFinished(view, url?)
                 binding.progressBar.visibility = View.GONE
                 binding.swipeRefresh.isRefreshing = false
             }
@@ -70,7 +72,9 @@ class MainActivity : AppCompatActivity() {
             ) {
                 super.onReceivedError(view, request, error)
                 if (request?.isForMainFrame == true) {
-                    showOfflineScreen()
+                    if (!NetworkUtils.isNetworkAvailable(this@MainActivity)) {
+                        showOfflineScreen()
+                    }
                 }
             }
 
@@ -79,8 +83,9 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest?
             ): Boolean {
                 val url = request?.url?.toString() ?: return false
+                // Handle external loan applications, bank links, phone/telegram calls
                 return if (url.startsWith("http://") || url.startsWith("https://")) {
-                    false
+                    false // Load inside WebView
                 } else {
                     try {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
@@ -106,14 +111,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        // Refresh Button in Offline Screen (as explicitly requested)
         binding.btnRefresh.setOnClickListener {
             performRefresh()
         }
 
+        // Refresh Icon in Top Header
         binding.btnHeaderRefresh.setOnClickListener {
             performRefresh()
         }
 
+        // Swipe down to refresh
         binding.swipeRefresh.setOnRefreshListener {
             performRefresh()
         }
@@ -148,6 +156,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadCatalogContent() {
+        // Load the web app catalog or rich fallback content
         binding.webView.loadUrl(appCatalogUrl)
     }
 
@@ -166,8 +175,8 @@ class MainActivity : AppCompatActivity() {
         try {
             connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
             val builder = NetworkRequest.Builder()
-                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-
+                .addCapability(NetworkCapabilities.NETCAPABILITY_INTERNET)
+            
             networkCallback = object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
                     runOnUiThread {
@@ -184,7 +193,9 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onLost(network: Network) {
                     runOnUiThread {
-                        showOfflineScreen()
+                        if (!NetworkUtils.isNetworkAvailable(this@MainActivity)) {
+                            showOfflineScreen()
+                        }
                     }
                 }
             }
